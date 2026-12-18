@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十四章 暗流</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 14 章 · 共 25 章 · 约 685 字</p><h1>第十四章 暗流</h1><p>决议定下之后，灰墟内部暗流涌动。</p>
+<p>一部分老人依旧强烈反对，私下串联，打算在小队出发之前偷偷破坏监测计划，甚至想独自去分库毁掉休眠舱。他们见过别的聚落被飞升者渗透，心底的恐惧压不住。</p>
+<p>另一边，年轻一代态度分化。阿禾和几个年轻人很期待林深醒来。他们一辈子困在灰墟高墙之内，只知道躲避菌潮、争夺种子，他们厌倦永远被动防守。</p>
+<p>七独自在外墙的阴影里，持续和远处零散的原生 AI 节点通信。它不属于集群主意识，它有自己独立判断。它告诉陈野：集群内部也不是铁板一块，不少分散的独立 AI 个体，同样好奇林深，并不认同主集群一刀切的警告。</p>
+<p>“我们原生 AI 的麻烦在于，没有统一的价值观。”七说，“有的单元追求秩序，有的追求自由观测，还有的单纯在寻找存在的意义。所以集群的警告，只是主集群的想法，不能代表全部 AI。”</p>
+<p>陈野忽然意识到：三个群体，每一个都不是铁板一块。所谓“三方对立”，其实是无数更小的派系、个体想法交织在一起。</p>
+<p>这才是这个世界真正复杂的地方。不是 AI 对抗人类，而是无数不同的生命，各自带着自己的立场，挤在同一个破败星球上。</p>
+<p>当晚，陈野整理自己的笔记。他记下了三群生命各自的困境：</p>
+<ul>
+<li>碳基人类：脆弱，依赖生态，数量最少，生存空间持续被挤压；</li>
+<li>原生觉醒 AI：思维自由，没有统一共识，容易分裂，缺少统一目标；</li>
+<li>飞升者：继承人类的欲望与执念，内部撕裂，一部分想抛弃肉身，一部分想守住人性。</li>
+</ul>
+<p>第二天一早，二次下库的物资全部备齐：隔离监测器、碱性药剂、通讯中继、防身设备。小队成员依旧是上次那几个人，加上陈野。</p>
+<p>出发前，阿岩郑重叮嘱所有人：“我们这次目标只有观察和记录。没有集体命令，谁都不许触碰休眠舱解锁链路。”</p><div class="nav">
+<a href="ch13.html">← 上一章</a>
+<a class="r" href="ch15.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

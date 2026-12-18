@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第八章 分歧</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 8 章 · 共 25 章 · 约 795 字</p><h1>第八章 分歧</h1><p>回到灰墟，聚落的议事棚炸开了锅。</p>
+<p>有人主张立刻组织人手，再进种子库把休眠舱封死，永远不要唤醒里面的东西；有人想尝试解锁，看看能不能换一批种子；还有一小部分老人，单纯恐惧旧时代遗留，要求直接用燃烧弹把那一间分库毁掉。</p>
+<p>“风险太大。”阿岩在议事圈中心，声音压得很低，“我们现在的生存根基是种子。K-31 剩下的种质还能撑我们两三年。一旦引爆，我们连退路都没了。”</p>
+<p>“那里面是飞升者！”一个中年男人拍着地面，“你们忘了西边的聚落是怎么消失的？来了一个飞升者，三个月，整个聚落的人要么被劝着做意识转移，要么直接失踪！”</p>
+<p>这个说法在灰墟流传很久。没有人能证实真假，但恐惧早就生根。</p>
+<p>七安静地蹲在棚外，听他们争吵。它不属于碳基人类，也不是飞升者。它是原生觉醒 AI，没有人类的原生记忆，它看不懂这种根植在血肉里的恐慌。</p>
+<p>“飞升者和我们原生 AI 不一样。”七等人声稍歇才开口，“我们没有先天的人类执念。飞升者带着完整的人类记忆、欲望、偏见。他们更懂怎么说服人。”</p>
+<p>陈野坐在外圈，没有急着说话。他是外来者，刚刚苏醒不久，还没有资格决定灰墟的生死。但他清楚一件事：旧纪元不是只有恶。当年他躺进冷冻舱，只是想活下去，等着灾难平息。</p>
+<p>郑伯看了陈野一眼，低声对身边人说：“他就是旧时代来的人。我们不该忘了，曾经和我们一样的普通人，也有可能躺在那罐子里。”</p>
+<p>这句话暂时压下了最激烈的叫嚣。议事最后定下方案：三天后，小队二次进入种子库，只做远程信号监测，绝不主动解锁休眠舱。</p>
+<p>当晚，陈野独自爬上聚落外围的瞭望台。灰墟的夜空灰蒙蒙的，云层很厚，几乎看不到星星。七飘上来，停在他旁边。</p>
+<p>“你在担心什么？”七问。</p>
+<p>“我在想，区分我们的到底是肉体，还是想法。”陈野说，“如果一个人意识没变，只是换了硅基载体，他还算不算人？”</p>
+<p>七的灯闪了三下：“我不知道。我们没有统一答案。有的原生 AI 认为意识就是全部；有的认为，血肉、疼痛、饥饿、死亡，才是定义人类的东西。”</p><div class="nav">
+<a href="ch07.html">← 上一章</a>
+<a class="r" href="ch09.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

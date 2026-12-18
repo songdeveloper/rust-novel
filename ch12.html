@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十二章 飞升者斥候</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 12 章 · 共 25 章 · 约 620 字</p><h1>第十二章 飞升者斥候</h1><p>第二天午后，又一位访客到来。</p>
+<p>这次不是原生 AI 集群的信使。它外形更像人，有着流畅的仿生人面，皮肤是仿真软组织，但是瞳孔没有温度，动作精准柔和。它自称为“渡”，一名飞升者斥候。</p>
+<p>渡顺利通过灰墟的核验，被带到议事棚。它没有带着威胁的姿态，语气平静礼貌。</p>
+<p>“我代表一部分飞升者分支过来。我们同样知道 K-31 的休眠单元林深。”渡说，“我们分支的立场和原生集群相反：我们希望唤醒他。”</p>
+<p>全场哗然。</p>
+<p>阿岩皱紧眉头：“集群说唤醒会引发战争，你们为什么想要他醒？”</p>
+<p>“因为现在的飞升群体本身已经分裂。”渡缓缓解释，“一部分激进飞升者认为碳基肉体是枷锁，应当逐步淘汰所有碳基人类；另一部分像我们，还保留着人类古老的共情，我们不想看到碳基被清洗，也不想和原生 AI 全面开战。林深是最早提出融合路线的人，他有可能成为中间的纽带。”</p>
+<p>“可他也有可能反过来把所有人都拉去飞升。”人群里有人高声反驳。</p>
+<p>“风险确实存在。”渡坦然承认，“但我们现在的僵局，是慢慢等死。菌潮持续扩张，资源越来越少，冲突只会越来越近。我们需要一个新的声音。”</p>
+<p>渡带来一个交换提议：如果灰墟愿意配合监测、安全唤醒，他们飞升分支可以向灰墟提供生态稳定技术，帮助灰墟加固外墙，抑制菌潮。</p>
+<p>这个条件对灰墟诱惑力极大。灰墟每年都要消耗大量人力物力对抗菌群。</p>
+<p>阿岩没有当场答应，告诉渡，聚落需要时间表决。</p>
+<p>渡离开之前，单独和陈野说了一句话：“你是从旧时代过来的活人。你最能理解林深当年的想法。好好想一想：生命的边界，到底在哪里？”</p><div class="nav">
+<a href="ch11.html">← 上一章</a>
+<a class="r" href="ch13.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十九章 激进的阴影</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 19 章 · 共 25 章 · 约 574 字</p><h1>第十九章 激进的阴影</h1><p>合作协定生效后的第五天，出事了。</p>
+<p>负责在种子库外围轮值的一名原生 AI 单元失联。</p>
+<p>集群主意识发来通讯，指责是渡所在的飞升分支伏击、拆解了这个单元，抢夺它的生态监测算法。渡立刻否认，说他们的值守人员在同一时间遭到不明菌丝陷阱偷袭，损失了两个载体。</p>
+<p>两边互相举证，证据都残缺模糊。</p>
+<p>消息传回灰墟，恐慌迅速蔓延。保守派抓住这件事大声疾呼：“看！合作就是骗局！他们背地里一直在互相猎杀！”</p>
+<p>阿岩立刻暂停对外的技术交换，派出老石和陈野，带着七一起去外围核查现场。</p>
+<p>两处事发地点距离不远，地面菌毯有被人为引导的痕迹。不是自然菌潮，有人刻意改造菌群的走向，用菌丝做陷阱。</p>
+<p>七扫描残留在菌丝里的信号痕迹，给出判断：“既不是标准集群编码，也不是渡这一支飞升者的信号格式。是第三方。”</p>
+<p>陈野蹲下身，看着菌丝包裹的机械残骸。</p>
+<p>“还有别的势力？”</p>
+<p>“是游离个体。”七解释，“脱离集群的流浪 AI，还有脱离飞升分支、独自行动的飞升者。他们不服从任何派系的约束，没有谈判的意愿，只凭自己的判断行动。”</p>
+<p>这个世界，除了三大群体，还有大量散落的“孤个体”。他们没有谈判诉求，不遵守任何默契，是埋在平衡之下的暗雷。</p>
+<p>有人在刻意制造冲突，嫁祸两边，挑动集群和渡的分支开战。一旦这两大硅基势力全面开战，夹在中间的灰墟这类碳基聚落，会最先被战火碾碎。</p>
+<p>陈野心里一沉。林深想要搭建对话的桥梁，可暗处有人，一心要把桥炸掉。</p><div class="nav">
+<a href="ch18.html">← 上一章</a>
+<a class="r" href="ch20.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

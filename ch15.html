@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十五章 库内异动</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 15 章 · 共 25 章 · 约 650 字</p><h1>第十五章 库内异动</h1><p>小队再次穿过蜿蜒的地下通道，避开流动菌床，抵达 K-31 的深处分库。</p>
+<p>刚进门，老石的监测仪就跳了一下。</p>
+<p>休眠舱的信号和上次不一样。不再是平稳缓慢的呼吸式波动，它开始出现断续的脉冲，像是里面的意识，正在主动向外探测。</p>
+<p>“它感知到我们来了。”老石压低声音。</p>
+<p>阿岩示意大家放慢动作，在距离圆筒十米的位置架设隔离监测站。数据线小心接好，屏幕上拉出长长的信号曲线。</p>
+<p>渡之前给的监测协议派上用场。他们可以读取舱内信息流的特征，却不会触发解锁。</p>
+<p>信号里慢慢解析出碎片信息：很多是旧纪元的文字，种子库规划记录、生态模型、对未来的猜想。还有一句话反复重复：“不要消灭彼此，生命可以有多种形态。”</p>
+<p>就在这时，通道入口方向传来轻微的金属摩擦声。</p>
+<p>有人跟着他们进来了。</p>
+<p>阿禾立刻举好探照灯照过去。不是渡，不是集群信使。是灰墟里那几个反对唤醒林深的老人，他们偷偷跟了下来，手里拿着简易燃烧装置。</p>
+<p>“不能让他醒！”领头老人声音发抖，“一旦醒过来，灰墟所有人都会遭殃！”</p>
+<p>场面瞬间僵持。一边是小队，一边是执意要销毁休眠舱的同族。</p>
+<p>陈野往前走一步：“毁掉它解决不了问题。渡那边的飞升分支会知道是我们干的，他们不会善罢甘休。集群也未必会感激我们。我们只会主动点燃战火。”</p>
+<p>“那我们就等着灾难找上门吗？”老人反问。</p>
+<p>“不是等。是先看懂它是什么，再做选择。”</p>
+<p>就在双方争执不下的时候，休眠舱的信号突然剧烈爆发。整间分库的灯光疯狂闪烁，圆筒外壁，缓缓亮起一行淡蓝色文字。</p>
+<p>是林深的意识，直接向外推送的一句话：</p>
+<p><strong>“你们不用替我做决定。我已经醒了。”</strong></p>
+<p>舱门的锁，自己解开了。</p><div class="nav">
+<a href="ch14.html">← 上一章</a>
+<a class="r" href="ch16.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

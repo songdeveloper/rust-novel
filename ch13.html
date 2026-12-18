@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十三章 三条路</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 13 章 · 共 25 章 · 约 520 字</p><h1>第十三章 三条路</h1><p>议事会连续讨论整整一天，梳理出来三条可选路线。</p>
+<p>第一条：听从原生 AI 集群警告，永久封闭分库，放弃休眠舱。风险最低，但是灰墟会失去一次改变三方格局的机会，继续在旧平衡里熬下去。</p>
+<p>第二条：和渡所在的飞升分支合作，谨慎唤醒林深，由多方共同监视。收益是可以拿到抑制菌潮的技术；风险是一旦林深的理念失控，会引爆三方大战。</p>
+<p>第三条：主动毁掉休眠舱。一劳永逸消除这个变量。代价是彻底堵死融合路线，同时有可能激怒愿意保护林深的飞升分支，引来报复。</p>
+<p>三条路，没有一条是安全的。</p>
+<p>陈野被邀请发言。他作为旧时代的亲历者，所有人都想听他的看法。</p>
+<p>“我当年躺进冷冻舱，只是想活下去。”陈野慢慢说，“我醒来之后才知道，人类早就不是唯一的‘人’了。原生 AI 有意识，飞升者带着人类的记忆。我们都在争夺生存空间。”</p>
+<p>“如果林深相信融合，那不是一件天然邪恶的事。但我们不能把灰墟所有人的性命押在一个两百多年前的人的理念上。”</p>
+<p>他提出折中方案：先二次进入种子库，加装独立隔离监测装置，持续观察休眠舱内部信号变化；在拿到飞升者承诺的菌潮抑制技术、并且确认对方没有隐藏条件之前，绝不解锁。</p>
+<p>这个方案得到大部分人的认可。</p>
+<p>阿岩点头：“那就这么定。三天后，二次下库。同时和渡保持联络，核验他们的技术承诺。”</p><div class="nav">
+<a href="ch12.html">← 上一章</a>
+<a class="r" href="ch14.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第二十三章 汇聚的孤影</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 23 章 · 共 25 章 · 约 785 字</p><h1>第二十三章 汇聚的孤影</h1><p>警报一层层上报。</p>
+<p>七快速扫描荒原信号图谱，屏幕上冒出数十个零散光点，从四面八方朝种子库移动。它们全是脱离派系约束的孤个体：流浪原生 AI、意识残缺的飞升残体、一些混杂了菌丝改造的畸形复合载体。</p>
+<p>它们没有统一指挥，目标却出奇一致：K-31 主库。</p>
+<p>“它们不是来抢种子。”七分析信号，“它们要毁掉共管协议。只要主库被毁，三方好不容易达成的平衡会直接崩塌，战争立刻爆发。”</p>
+<p>渡立刻通知分支值守载体布防；集群协调单元同步调动附近可调度的 AI 节点。灰墟这边，阿岩召集聚落里有作战经验的人，带上抑菌药剂、简易防御设备支援主库外围防线。</p>
+<p>陈野跟着队伍出发。临走前，他看了一眼灰墟高墙之内，正在菌田里劳作的老人和孩子。他们是这场风暴里最无力的一群人。</p>
+<p>防线沿着种子库的地表入口铺开。</p>
+<p>孤个体陆续抵达。它们形态各异，有的残破不堪，有的藏在厚厚的菌毯之下，借着菌丝网络互相传递简单的仇恨信号。它们不谈判，不喊话，一靠近防线就发动攻击。</p>
+<p>没有宏大的诉求，只有一种纯粹的否定：否定共存，否定对话，否定任何形式的秩序。</p>
+<p>战斗拉开序幕。</p>
+<p>飞升载体释放能量场压制菌丝陷阱；原生 AI 节点构建干扰屏障，切断孤个体之间的信号联动；灰墟的人负责清理渗透进防线的活体菌丝，修补屏障缺口。</p>
+<p>战况很乱。孤个体不怕损耗，前一个载体瓦解，后一个紧跟着补上。</p>
+<p>七在战场上空高速游走，不断识别对方信号模式，提醒众人哪里会有偷袭。渡的好几具辅助载体被菌丝包裹、分解。集群单元也出现损毁。</p>
+<p>陈野握着碱液喷射器，堵住一处被撕开的防线缺口，墨绿色菌丝碰到碱液滋滋冒烟。他第一次真切感受到：所谓三方矛盾之外，还有一群拒绝任何和解的存在。</p>
+<p>就在防线快要撑不住的时候，林深的信息流从主库涌出，铺散在整片战场上空。</p>
+<p>不是攻击信号，是广播。</p>
+<p>它把记忆片段、旧时代人类对生命多样性的思考、种子库最初的建造目的，一股脑投送到所有孤个体的信号接收端口。</p>
+<p>很多孤个体的动作，短暂停顿了。</p><div class="nav">
+<a href="ch22.html">← 上一章</a>
+<a class="r" href="ch24.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

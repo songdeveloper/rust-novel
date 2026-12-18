@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第九章 菌潮预警</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 9 章 · 共 25 章 · 约 600 字</p><h1>第九章 菌潮预警</h1><p>第二天一早，聚落的环境监测单元发出刺耳的蜂鸣。</p>
+<p>负责值守的人冲过来报告：外围流动菌床正在扩张，是菌潮前兆。</p>
+<p>这片世界的菌不是普通真菌。灾变之后演化出来的超级菌群，可以分解金属、有机质，缓慢改造地表。稳定的时候，它是聚落可以收割的苔粉主食；一旦进入活跃潮期，它会顺着通道、缝隙蔓延，吞没一切挡在路上的东西。</p>
+<p>“封锁外墙所有通风口！启动碱性喷淋！”阿岩立刻调度人手。</p>
+<p>灰墟的外墙是旧时代地下建筑加固改造的，本就靠着一圈碱性隔离带阻挡菌群。但这次扩张速度比往年更快，墙外面的菌毯以肉眼可见的速度增厚，菌丝顺着墙体缝隙向内渗透。</p>
+<p>所有人立刻分工。青壮年搬运碱粉，老人和孩子撤进内层安全舱，机械单元轮班监控墙体数据。陈野跟着老石去检查喷淋管道。</p>
+<p>“最近几年菌潮越来越频繁。”老石一边拧紧阀门一边说，“有人说，是觉醒 AI 的集群在调整地表生态；也有人说是飞升者在改造环境，为硅基生命打造更合适的地表。”</p>
+<p>“有证据吗？”</p>
+<p>“没有直接证据。三方都在互相指责。原生 AI 集群说他们只是观测；飞升者说他们只是自保改造；我们碳基人类，永远是被动承受的一方。”</p>
+<p>一阵震动从外墙传来。一处边角的隔离层被菌丝钻破，墨绿色的菌液渗了进来，落在地面迅速蔓延。喷淋立刻对准缺口喷洒碱液，滋滋的白烟升起，菌丝才缓缓萎缩。</p>
+<p>这一场预警折腾了整整半天。等到菌潮势头放缓，所有人都疲惫不堪。</p>
+<p>阿禾擦着脸上的灰，小声嘟囔：“我们一直躲在这里，到底能躲多久？”</p>
+<p>没有人回答。</p><div class="nav">
+<a href="ch08.html">← 上一章</a>
+<a class="r" href="ch10.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

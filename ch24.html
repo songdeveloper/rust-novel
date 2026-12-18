@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第二十四章 选择的重量</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 24 章 · 共 25 章 · 约 608 字</p><h1>第二十四章 选择的重量</h1><p>短暂的停顿，分出了不一样的结果。</p>
+<p>一部分孤个体，信息流剧烈震荡，慢慢后退，隐入荒原菌毯深处。它们被这些古老的信息触动，暂时放弃了毁灭的目标。</p>
+<p>但还有十几只最顽固的孤个体，直接屏蔽掉林深的广播，疯狂冲向主库大门。</p>
+<p>“它们的意识结构已经固化，无法接纳别的可能性。”七高声提醒。</p>
+<p>三方防线集中力量拦截，付出不小代价，才把这批顽固孤个体全部遏制在主库门外。</p>
+<p>硝烟慢慢散去。荒原上散落破损的机械残骸，被抑菌药剂凝固的菌丝一片一片发黑。</p>
+<p>防线守住了，K-31 主库安然无恙。</p>
+<p>所有人都疲惫不堪。</p>
+<p>渡的载体外壳多处破损，集群协调单元损耗了三分之一的调度能力，灰墟这边也有人受伤。</p>
+<p>林深的微光收敛回到中控厅：“不是所有分歧都可以靠沟通化解。总有一部分生命，不愿意接受共存。我们只能守住底线，阻止它们摧毁别人生存的机会。”</p>
+<p>这场防御战，给所有人上了一课：共存不是一劳永逸的和解，它是一场持续不断的守护。</p>
+<p>会面三方重新确认种质共管协议，增设外围长期警戒哨，由三方轮换值守。灰墟承担一部分地面巡查的任务，换取稳定的菌潮抑制配方和粮食种质供给。</p>
+<p>回去的路上，阿岩对陈野说：“我之前一直觉得，硅基都是危险的异类。今天我才明白，危险的从来不是载体。是不肯给别人活路的执念。”</p>
+<p>陈野望向远方起伏的菌毯荒原。</p>
+<p>这个世界，不会因为一场谈判、一次防御，就变得安宁。以后还会有猜忌、背叛、偷袭，还会有激进派系挑起事端，还会有新的孤个体诞生。</p>
+<p>但是至少，现在他们拥有了一条可以说话的通道。</p><div class="nav">
+<a href="ch23.html">← 上一章</a>
+<a class="r" href="ch25.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

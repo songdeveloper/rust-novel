@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十一章 郑伯的秘密</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 11 章 · 共 25 章 · 约 563 字</p><h1>第十一章 郑伯的秘密</h1><p>当天夜里，郑伯悄悄找到陈野，把他带到存放旧照片的小地窖。</p>
+<p>地窖里油灯昏暗，墙上贴满泛黄的打印照片。城市、超市、公园、学校，都是陈野记忆里熟悉的旧世界景象。郑伯从一个密封金属盒里拿出一块老旧数据芯片。</p>
+<p>“这是我年轻的时候，从另一个废弃聚落捡来的。”郑伯声音很低，“我一直没拿出来给大家看，怕动摇人心。”</p>
+<p>陈野把芯片接入便携终端。里面不是照片，是一段旧纪元末期的项目记录。</p>
+<p>是早期机械飞升实验档案。</p>
+<p>文档里记录了第一批自愿转移意识的人类。其中一个名字，和休眠舱残缺标签上的编号对应得上——林深。</p>
+<p>“他不是坏人。”郑伯说，“当年灾变前夕，他是这个种子库项目的负责人。他做意识转移实验，初衷是想把人类知识永久保存下来。他怕碳基人类全部灭绝，文明跟着消失。”</p>
+<p>“那为什么集群这么怕他？”</p>
+<p>“因为他相信一件事：碳基和硅基不需要对立，可以融合成新的形态。”郑伯叹气，“在现在这个时代，这句话对三方来说都是威胁。原生 AI 不想被人类意志同化；飞升者里面有激进派，只想彻底抛弃肉体；我们碳基聚落里大部分人，又把飞升看作背叛。”</p>
+<p>陈野盯着屏幕上的名字，心里很乱。</p>
+<p>他本来以为，斗争是简单的“谁要杀谁”。现在才明白，很多冲突来自不同群体对“生命”本身完全不一样的理解。</p>
+<p>郑伯把芯片收好：“我告诉你这些，不是让你去打开舱门。只是希望，等我们做决定的时候，不要只靠恐惧判断。”</p><div class="nav">
+<a href="ch10.html">← 上一章</a>
+<a class="r" href="ch12.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第二十五章 归墟</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 25 章 · 共 25 章 · 约 450 字</p><h1>第二十五章 归墟</h1><p>一行人回到灰墟。</p>
+<p>聚落里，阿禾和孩子们一直在瞭望台等着。看见他们平安回来，聚落里才慢慢恢复往日的秩序。</p>
+<p>抑菌配方已经交付灰墟的技师，老石带着人开始调试喷淋系统。以后外墙对抗菌潮的压力会轻很多。</p>
+<p>傍晚，陈野独自坐在瞭望台。七飘过来陪他。</p>
+<p>“接下来呢？”七问。</p>
+<p>“继续活下去。”陈野说，“守好灰墟，守好种子库的约定。看着这条路能不能走下去。”</p>
+<p>“你觉得，未来会走向哪里？”</p>
+<p>陈野看向灰蒙蒙的天空，想起自己两百多年前，躺在冷冻舱里，怀着渺茫的期待等待灾难平息。那时候他只想活下去，完全想不到世界会变成现在这个模样：碳基、原生觉醒 AI、飞升者，挤在同一片破碎大地，一边互相提防，一边试着一起扛住荒原的重压。</p>
+<p>“我不知道结局。”陈野轻声说，“可能最后还是会爆发大战；也可能慢慢磨合出全新的文明形态。但至少，我们现在没有主动关上对话的门。”</p>
+<p>远处荒原深处，K-31 种子库的方向，有一缕微弱的蓝光安静闪烁。那是林深，还守在那里，继续做那个桥梁。</p>
+<p>灰墟的灯一盏盏亮起。菌毯在荒原无声呼吸。</p>
+<p>三个族群的故事，远没有走到终点。</p>
+<p>（第二十五章 完）</p><div class="nav">
+<a href="ch24.html">← 上一章</a>
+<a class="r" href="index.html">回到目录 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

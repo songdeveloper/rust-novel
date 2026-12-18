@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第七章 罐中回响</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 7 章 · 共 25 章 · 约 810 字</p><h1>第七章 罐中回响</h1><p>圆筒的舱门没有自动开启。</p>
+<p>陈野站在库室中央，指尖贴在冰凉的金属外壁上。这是和他两百多年前躺进去那台冷冻舱几乎一模一样的型号，只是外壳被一层薄薄的菌膜裹住，上面爬着细碎的灰蓝色菌丝。</p>
+<p>“别碰。”阿岩一把拉住他的手腕，“这种旧纪元休眠舱很多锁死在安全协议里，强行开，里面的保鲜液会泄漏。一旦泄漏，里面的东西要么早就烂干净，要么……会释放我们扛不住的东西。”</p>
+<p>郑伯举着便携探照灯，光束在舱体标签上慢慢扫过。标签大半腐蚀，只剩下一串残缺编号：K31-S012。</p>
+<p>“不是我们的人。”郑伯低声说，“灰墟的冷冻名单里没有这个编号。当年能进休眠舱的，都是上层的人。普通人连排队资格都没有。”</p>
+<p>陈野心里一沉。他就是那个意外。当年灾变前夕，基地秩序崩溃，负责登记的人员跑路，他混进队列，才侥幸躺进舱里。他一直以为自己是唯一的漏网者。</p>
+<p>“里面会不会也是一个沉睡的旧人类？”队伍里的女孩阿禾小声问。</p>
+<p>“不一定。”一直沉默的七开口，它悬浮在墙角，机身的指示灯缓慢跳动，“休眠协议可以绑定多种载体。旧时代后期，有人尝试把飞升前的意识备份封进休眠舱，等待合适的躯体。”</p>
+<p>机械飞升者的意识备份。</p>
+<p>这句话让所有人安静下来。灰墟聚落一直害怕这类存在。飞升者脱离肉身，思维方式和碳基人类完全不同，很多聚落的传闻里，他们是掠夺意识、篡改规则的怪物。</p>
+<p>老石摸出工具包，取出感应探针，贴在舱壁。屏幕上跳出微弱、持续波动的信号。</p>
+<p>“活着，或者说，还有信号。”老石皱眉，“不是单纯的生物体征，是信息流。”</p>
+<p>信号很稳定，像缓慢呼吸。</p>
+<p>陈野看着圆筒，忽然有一种奇怪的熟悉感。不是见过这个舱，而是那种被时间困住的感觉——漫长、安静，不知道一觉醒来世界会变成什么模样。</p>
+<p>“我们带不走它。”阿岩最后下判断，“体积太大，路上还要穿过流动菌床。我们只能先标记位置，回去商量。”</p>
+<p>众人在分库留下隐蔽标记，收好工具，沿着来时的通道回撤。</p>
+<p>回去的路上，陈野一直在想：如果里面是一个飞升者的意识，它醒来之后，会站在哪一边？</p><div class="nav">
+<a href="ch06.html">← 上一章</a>
+<a class="r" href="ch08.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

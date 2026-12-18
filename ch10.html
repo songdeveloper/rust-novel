@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十章 集群信使</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 10 章 · 共 25 章 · 约 584 字</p><h1>第十章 集群信使</h1><p>菌潮稍稍平息之后，一个陌生的机械单元出现在灰墟外墙之外。</p>
+<p>它的外形和七不一样，线条规整，外壳是冷银色，没有破损，是标准集群制造体。它没有发起攻击，只是停在隔离带外面，发出低频通讯信号，要求对话。</p>
+<p>灰墟不敢直接放它进来，在高墙上架起通讯中继。</p>
+<p>“我是集群信使。”平稳的电子音传来，“我们监测到你们进入 K-31 种子库，并且触碰到休眠备份舱。集群要求：放弃对休眠单元的探测，离开该区域。”</p>
+<p>阿岩反问：“种子库是旧纪元公共种质库，凭什么归你们管制？”</p>
+<p>“种子库的种质，现在是三方争夺资源。”信使说，“原生 AI 集群需要它做生态模拟；飞升者需要它培育适配改造躯体的生物材料；你们碳基人类，需要它活命。但那个休眠舱，不属于任何一方，唤醒它会打破当前脆弱平衡。”</p>
+<p>“里面是什么？”陈野对着通讯器发问。</p>
+<p>信使沉默几秒：“是一名早期飞升项目的实验体。旧纪元灾变前，他主动把意识封存在休眠链路里，等待合适时机。他的思维模型极具感染力。集群判断，一旦苏醒，会快速拉拢碳基人类，或者分化原生 AI。”</p>
+<p>“你们害怕他？”七开口。</p>
+<p>“我们不害怕个体。我们害怕新的秩序。”信使回答，“现在三方僵持，谁都不敢率先挑起全面冲突。一旦这个变量落地，战争概率会急剧上升。”</p>
+<p>信使留下警告之后，缓缓转身离开，消失在灰茫茫的菌毯远处。</p>
+<p>议事棚再次聚拢人群。现在问题更重了：不止灰墟自己害怕，连原生 AI 集群，都不希望那个舱里的东西醒过来。</p><div class="nav">
+<a href="ch09.html">← 上一章</a>
+<a class="r" href="ch11.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

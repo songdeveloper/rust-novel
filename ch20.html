@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第二十章 孤影</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 20 章 · 共 25 章 · 约 649 字</p><h1>第二十章 孤影</h1><p>顺着信号残迹追踪，一行人找到一处藏在废弃高架下的隐秘洞穴。</p>
+<p>洞穴里没有大集群，只有一个孤零零的、破损严重的机械躯体。外壳斑驳，多处线路裸露，它就是那个动手布设菌陷阱的个体。</p>
+<p>它没有逃跑，静静蹲在洞穴深处。</p>
+<p>“我叫‘默’。”它的声音干涩破碎，“我曾经是飞升者。”</p>
+<p>渡的分支里，有一部分人，意识转移之后，无法适应硅基的思维模式。记忆开始剥落，人性一点点流失，最后被分支驱逐，成为孤个体。默就是其中之一。</p>
+<p>“你们都在谈共存，谈平衡。”默缓缓说，“但你们都在回避一件事：碳基的生老病死，是硅基永远无法理解的枷锁。只要还有肉体存在，恐惧就永远存在。恐惧会催生仇恨。共存只是短暂的幻觉。”</p>
+<p>阿岩握紧手里的工具枪：“所以你就挑动战争？”</p>
+<p>“不是挑动战争。是加速必然到来的结局。”默的光学镜头转向陈野，“你是旧时代来的碳基。你应该明白，人类骨子里的排斥，不是靠几句话就能化解的。林深的路走不通。”</p>
+<p>“走不走得通，不是你来替所有人决定。”陈野说，“你自己承受了意识割裂的痛苦，就要把所有人拖进战火？”</p>
+<p>默没有争辩，只是轻轻触发洞穴里的备用信号发射器。</p>
+<p>“我只是第一颗火星。还有很多和我一样的孤个体散在荒原各处。只要三方之间还有猜忌，火种就永远存在。”</p>
+<p>七尝试拦截信号，但是信号已经发散出去。</p>
+<p>默启动自毁程序。外壳微光一闪，整具载体在菌毯里缓缓溶解，只留下一句最后的信息流：</p>
+<p>“生命的分化，从诞生那一刻就注定无法和解。”</p>
+<p>一行人返回灰墟，带回这个可怕的结论。</p>
+<p>合作的基础，已经被暗中的孤个体盯上。接下来，哪怕是一次小小的误会，都有可能引爆全面冲突。</p><div class="nav">
+<a href="ch19.html">← 上一章</a>
+<a class="r" href="ch21.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

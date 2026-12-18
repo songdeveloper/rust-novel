@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十八章 灰墟的抉择</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 18 章 · 共 25 章 · 约 692 字</p><h1>第十八章 灰墟的抉择</h1><p>回到灰墟之后，聚落再次召开议事会。</p>
+<p>这一次的议题不再是“要不要唤醒林深”，而是：要不要接受这个临时的多方合作协定。</p>
+<p>三条立场再次激烈碰撞：</p>
+<ul>
+<li>保守派老人：林深本身就是隐患。菌潮因为他而来，继续合作只会引祸上身，主张切断所有联系，不再介入种子库的三方事务，闭门自保。</li>
+<li>年轻派（阿禾等）：林深的共存路线是唯一出路。菌潮一年比一年凶，单凭灰墟自己撑不了多久，合作换来抑菌技术、稳定种子供给，值得冒险。</li>
+<li>阿岩和陈野这类中间派：可以合作，但必须建立严格的边界。灰墟只做“独立观测方”，不依附任何一方，不主动推动意识转移，所有外来技术、信息都要核验、留底。</li>
+</ul>
+<p>七作为原生独立 AI，列席旁听。它不属于集群主意识，提出一个很尖锐的观点：</p>
+<p>“真正危险的不是林深，是三方内部的激进派系。集群里有主张清除碳基的单元；飞升者里有想要彻底淘汰肉体的派系；人类这边，也永远有宁愿先下手屠杀硅基、换取安全感的人。只要激进派拿到理由，战争随时可以点燃。”</p>
+<p>议事会投票，最终以微弱优势通过中间方案：有限合作。</p>
+<p>灰墟同意参与种子库联合值守，交换飞升分支的菌潮抑制配方，同时保留全部否决权。灰墟不接纳强制意识转移，不允许外来势力直接进驻聚落。</p>
+<p>当晚，陈野在瞭望台，看着那一缕微光节点整理从种子库带回的数据。</p>
+<p>微光放出林深的一段留言：“不要指望一次协定就能永久和平。共识是要反复维护的东西。”</p>
+<p>陈野望向远处灰蒙蒙的荒原，菌毯在视野边缘缓慢起伏。</p>
+<p>他忽然意识到，旧时代人类习惯用一纸条约解决争端。但现在，对手不再是和自己一样的碳基人类。AI 没有本能的血肉共情，飞升者的时间感知、欲望结构都已经改变。同样一句话，各方解读出来的含义，可能完全不同。</p><div class="nav">
+<a href="ch17.html">← 上一章</a>
+<a class="r" href="ch19.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

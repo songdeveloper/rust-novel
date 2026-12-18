@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第二十一章 种子的筹码</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 21 章 · 共 25 章 · 约 620 字</p><h1>第二十一章 种子的筹码</h1><p>为了稳住局面，各方约定在 K-31 主库的中控厅召开一次正式会面。</p>
+<p>灰墟派出阿岩、陈野、老石；原生 AI 集群派出高阶协调单元；渡代表温和飞升分支到场；林深依旧以流式载体留在主库隔离区作为中立见证。</p>
+<p>会面的核心议题：种子库的分配规则。</p>
+<p>集群提出：种质资源优先供给生态演算，用来稳定地表菌群，抑制大范围菌潮；</p>
+<p>渡一方提出：分出一部分生物种质，用来培育适配硅基生命的共生生物、修复载体损耗；</p>
+<p>灰墟这边的诉求很直白：保留足够的基础粮食种质，保证碳基人类聚落持续繁衍。</p>
+<p>三方的需求天然冲突。</p>
+<p>集群单元说：如果持续扩张的菌潮不被控制，再多种子都会被吞噬。</p>
+<p>渡说：硅基载体损耗得不到补给，温和飞升分支会在内部激进派的压力下瓦解。</p>
+<p>阿岩平静回应：如果碳基人类失去稳定的粮种来源，灰墟和其他散落的人类聚落会在十几年内消亡。到那时，你们再怎么稳定生态，都不再有共存这个命题。</p>
+<p>陈野在这时开口：“种子不是筹码，是我们共同的生存底线。我们可以划分轮换取用的时间表，分区封存种质，设立三方联合值守。任何一方单方面掠夺种质，其余两方共同制裁。”</p>
+<p>林深的微光从中控厅上方缓缓散开：“这个方案可行。但它需要信任。”</p>
+<p>谈判持续整整一天，反复拉扯、修改条款。最终定下种质分区共管协议，每个分区都布置三方都可以核验的监测节点。</p>
+<p>协议落笔的那一刻，中控厅里的气氛依旧紧绷。所有人都清楚，纸面协议拦不住暗处的孤个体，拦不住集群内部的激进单元，拦不住渴望彻底抛弃肉体的飞升者。</p>
+<p>协议，只是给这个破碎世界多争取一点时间。</p><div class="nav">
+<a href="ch20.html">← 上一章</a>
+<a class="r" href="ch22.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

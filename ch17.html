@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta id="themeColor" name="theme-color" content="#e3f1df">
+<title>第十七章 菌潮围库</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
+(function(){
+  try{
+    var saved=localStorage.getItem('xiuxu-theme');
+    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme=saved||(dark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="bk" href="index.html">锈墟</a>
+<div class="tools">
+<a href="setting.html">设定集</a>
+<a href="原文.md">原文</a>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
+</div>
+</div></header>
+<div class="wrap">
+<p class="chapno">第 17 章 · 共 25 章 · 约 853 字</p><h1>第十七章 菌潮围库</h1><p>通道深处传来沙沙的、潮水一样的摩擦声。墨绿色菌丝顺着岩壁缝隙疯狂渗透，带着潮湿腐败的气息，一点点封堵退路。</p>
+<p>“是高密度信号吸引了菌群！”七快速解析，“这种改造后的超级真菌，会追踪高能信息流，把它当成可分解的有机质！”</p>
+<p>林深的存在，对菌来说，就是一块巨大的能量源。</p>
+<p>渡立刻调动自身携带的抑制场，淡蓝色的力场铺开，暂时挡住靠近的菌丝；原生 AI 集群单元同步释放低频干扰信号，延缓菌群蔓延。但二者的能量都有限，只能拖延，无法根除。</p>
+<p>“我们必须立刻撤离分库！”阿岩高声下令，“分批走，老人优先！”</p>
+<p>场面不再是对峙，变成紧急避险。刚才还互相提防的几方，被迫临时配合。</p>
+<p>灰墟的老人放下燃烧装置，跟着阿禾沿着来时通道后撤。老石收起监测设备，打包好数据记录。陈野跟在队伍末尾，回头看向舱里的林深。</p>
+<p>“你不走？”陈野问。</p>
+<p>“我的载体在这里移动成本很高。”林深的光点散开一部分，分出细碎的微光跟着队伍，“我分出一部分信息伴生节点跟着你们回到灰墟。我留在库内，稳住菌群的吸引源，给你们争取撤离窗口。”</p>
+<p>集群信使立刻反对：“你留在这，等于持续吸引菌潮，K-31 整个种子库都会被吞噬！”</p>
+<p>“我有预案。”林深说，“我可以降低主信息流强度，把吸引源收缩到这间分库。只要你们守住通道节点，不让菌丝扩散到种质储存主库。种子，是所有人最后的底牌。”</p>
+<p>渡对集群说：“如果种子库被毁，三方都会失去缓冲资源。我们暂时停战，一起守住主库。”</p>
+<p>短暂的共识在危机下达成。</p>
+<p>原生 AI 单元去主库入口布设干扰屏障；渡带领几名赶来的飞升者，在通道分段布置抑菌场；灰墟小队带着采集的监测数据和林深分出的微光节点，全速向外撤退。</p>
+<p>撤退路上，陈野看着飘在他肩头那一缕淡淡的微光。它很轻，安静地感知四周。</p>
+<p>“你是林深的一部分？”</p>
+<p>“是副本片段，用来传递信息。”微光回应，“我没有独立人格，只是信使。”</p>
+<p>走出地下通道、回到地表岩层之下的安全通道时，身后传来沉闷的震颤。分库方向的光线剧烈闪烁，菌潮的轰鸣被隔离墙挡在深处。</p>
+<p>灰墟一行人平安回到聚落。但所有人心里清楚：危机没有结束。他们只是暂时从风暴中心逃出来了。</p><div class="nav">
+<a href="ch16.html">← 上一章</a>
+<a class="r" href="ch18.html">下一章 →</a>
+</div>
+<div class="foot">锈墟 · 三族共存的未来</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var meta=document.getElementById('themeColor');
+  if(!btn)return;
+  function sync(){
+    var t=document.documentElement.getAttribute('data-theme')||'light';
+    btn.textContent=t==='dark'?'☀':'☾';
+    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
+    btn.setAttribute('aria-label',btn.title);
+    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
+  }
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
