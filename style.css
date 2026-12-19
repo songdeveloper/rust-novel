@@ -31,31 +31,28 @@ a{color:inherit;}
   border-bottom:1px solid var(--line);
 }
 .topbar .inner{
-  max-width:44rem; margin:0 auto; padding:10px 20px;
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  max-width:44rem; margin:0 auto; padding:9px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-family:-apple-system,"PingFang SC",sans-serif;
   font-size:14px; letter-spacing:.08em;
 }
 .topbar a{text-decoration:none; color:var(--ink-soft);}
 .topbar a:hover{color:var(--accent);}
-.topbar .bk{font-weight:700; color:var(--ink); letter-spacing:.2em;}
-.tools{display:flex; align-items:center; gap:14px;}
-.theme-btn{
-  width:30px; height:30px; padding:0; border-radius:50%; cursor:pointer;
-  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
-  font-size:15px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
-  transition:background .2s,border-color .2s,color .2s;
+.topbar .bk{font-weight:700; color:var(--ink); letter-spacing:.22em; font-size:15px;}
+.tools{display:flex; align-items:center; gap:10px; font-size:13px;}
+.theme-btn,.font-btn,.tool-btn{
+  height:29px; padding:0 10px; border-radius:15px; cursor:pointer;
+  border:1px solid var(--line); background:transparent; color:var(--ink-soft);
+  font-size:13px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
+  transition:.18s; font-family:inherit; white-space:nowrap; text-decoration:none;
 }
-.theme-btn:hover{border-color:var(--accent); color:var(--accent);}
-.font-btn{
-  min-width:30px; height:30px; padding:0 8px; border-radius:15px; cursor:pointer;
-  border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
-  line-height:1; display:inline-flex; align-items:center; justify-content:center;
-  transition:background .2s,border-color .2s,color .2s,opacity .2s;
-}
-.font-btn:hover:not(:disabled){border-color:var(--accent); color:var(--accent);}
-.font-btn:disabled{opacity:.35; cursor:default;}
-.font-btn.small{font-size:13px;}
-.font-btn.large{font-size:16px;}
+.tools a.tool-btn{color:var(--ink-soft);}
+.tools a.tool-btn:hover{color:var(--accent); border-color:var(--accent);}
+.theme-btn{width:29px; padding:0; border-radius:50%; font-size:14px;}
+.theme-btn:hover,.font-btn:hover:not(:disabled),.tool-btn:hover{border-color:var(--accent); color:var(--accent);}
+.font-btn:disabled{opacity:.3; cursor:default;}
+.font-btn.small{font-size:12px;}
+.font-btn.large{font-size:15px;}
 h1{font-size:30px; line-height:1.35; margin:26px 0 10px; letter-spacing:.08em;}
 h2{font-size:22px; margin:44px 0 12px; letter-spacing:.05em;}
 h3{font-size:calc(var(--reading-size) * .94); margin:30px 0 8px; color:var(--accent); letter-spacing:.05em;}
@@ -83,20 +80,28 @@ hr{border:0; border-top:1px solid var(--line); margin:44px 0;}
 .toc a .n{font-size:13px; color:var(--accent); letter-spacing:.1em; min-width:3.2em;}
 .toc a .t{flex:1; font-size:calc(var(--reading-size) * .94);}
 .toc a .d{font-size:12px; color:var(--ink-soft); letter-spacing:.05em;}
-.nav{
-  display:flex; justify-content:space-between; gap:12px; margin-top:56px;
-  padding-top:22px; border-top:1px solid var(--line); font-size:15px;
+.pager{
+  display:flex; justify-content:space-between; gap:12px;
+  margin-top:54px; padding-top:24px; border-top:1px solid var(--line);
+  font-family:-apple-system,"PingFang SC",sans-serif; font-size:13px;
 }
-.nav a{text-decoration:none; color:var(--accent); padding:6px 0;}
-.nav .r{text-align:right;}
+.pager a{padding:9px 15px; border:1px solid var(--line); border-radius:8px; color:var(--ink-soft); transition:.2s;}
+.pager a:hover{color:var(--accent); border-color:var(--accent);}
+.pager .off{opacity:.3; pointer-events:none;}
 .foot{margin-top:40px; font-size:13px; color:var(--ink-soft); text-align:center; letter-spacing:.08em;}
 .lead{font-size:calc(var(--reading-size) * .89); color:var(--ink-soft); text-indent:2em;}
 .chapno{font-size:13px; letter-spacing:.3em; color:var(--accent); text-indent:0; margin-bottom:6px;}
+@media (max-width:640px){
+  .topbar .inner{padding:8px 10px; gap:4px;}
+  .topbar .bk{font-size:13px; letter-spacing:.04em;}
+  .tools{gap:4px;}
+  .theme-btn,.font-btn,.tool-btn{height:27px; padding:0 6px; font-size:12px;}
+  .theme-btn{width:27px;}
+  .toc a .d{display:none;}
+}
 @media (max-width:480px){
   :root{--reading-size:17px;}
   body{line-height:1.9;}
-  .tools{gap:8px;}
-  .topbar .inner{padding:10px 14px;}
   .wrap{padding:20px 16px 60px;}
   .cover h1{font-size:34px; letter-spacing:.2em;}
 }
