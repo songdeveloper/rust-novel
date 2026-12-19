@@ -6,33 +6,10 @@
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>第二十一章 种子的筹码</title>
 <link rel="stylesheet" href="style.css">
-<script>
-/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
-(function(){
-  try{
-    var saved=localStorage.getItem('xiuxu-theme');
-    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme=saved||(dark?'dark':'light');
-    document.documentElement.setAttribute('data-theme',theme);
-    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-    if(fs>=15&&fs<=24){
-      document.documentElement.style.setProperty('--reading-size',fs+'px');
-    }
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="锈墟" data-toc="index.html" data-setting="setting.html" data-chapter="21" data-prev="ch20.html" data-prev-title="第二十章 孤影" data-next="ch22.html" data-next-title="第二十二章 陈野的疑问"></script>
 </head>
 <body>
-<header class="topbar"><div class="inner">
-<a class="bk" href="index.html">锈墟</a>
-<div class="tools">
-<a href="index.html" class="tool-btn">目录</a>
-<a href="setting.html" class="tool-btn">设定集</a>
-<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
-</div>
-</div></header>
 <div class="wrap">
 <p class="chapno">第 21 章 · 共 25 章 · 约 620 字</p><h1>第二十一章 种子的筹码</h1><p>为了稳住局面，各方约定在 K-31 主库的中控厅召开一次正式会面。</p>
 <p>灰墟派出阿岩、陈野、老石；原生 AI 集群派出高阶协调单元；渡代表温和飞升分支到场；林深依旧以流式载体留在主库隔离区作为中立见证。</p>
@@ -48,56 +25,7 @@
 <p>林深的微光从中控厅上方缓缓散开：“这个方案可行。但它需要信任。”</p>
 <p>谈判持续整整一天，反复拉扯、修改条款。最终定下种质分区共管协议，每个分区都布置三方都可以核验的监测节点。</p>
 <p>协议落笔的那一刻，中控厅里的气氛依旧紧绷。所有人都清楚，纸面协议拦不住暗处的孤个体，拦不住集群内部的激进单元，拦不住渴望彻底抛弃肉体的飞升者。</p>
-<p>协议，只是给这个破碎世界多争取一点时间。</p><nav class="pager"><a id="prevLink" href="ch20.html">← 第二十章 孤影</a><a id="nextLink" href="ch22.html">第二十二章 陈野的疑问 →</a></nav>
-<div class="foot">锈墟 · 三族共存的未来</div>
+<p>协议，只是给这个破碎世界多争取一点时间。</p><div class="foot">锈墟 · 三族共存的未来</div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('themeToggle');
-  var meta=document.getElementById('themeColor');
-  if(!btn)return;
-  function sync(){
-    var t=document.documentElement.getAttribute('data-theme')||'light';
-    btn.textContent=t==='dark'?'☀':'☾';
-    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
-    btn.setAttribute('aria-label',btn.title);
-    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
-  }
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme')||'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-(function(){
-  var dec=document.getElementById('fontDec');
-  var inc=document.getElementById('fontInc');
-  if(!dec||!inc)return;
-  var MIN=15,MAX=24;
-  function current(){
-    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
-    return Math.round(v)||18;
-  }
-  function render(){
-    var v=current();
-    dec.disabled=v<=MIN;
-    inc.disabled=v>=MAX;
-    dec.title='减小字号（当前 '+v+'px）';
-    inc.title='增大字号（当前 '+v+'px）';
-  }
-  function setSize(v){
-    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
-    document.documentElement.style.setProperty('--reading-size',v+'px');
-    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
-    render();
-  }
-  dec.addEventListener('click',function(){setSize(current()-1);});
-  inc.addEventListener('click',function(){setSize(current()+1);});
-  render();
-})();
-</script>
 </body>
 </html>

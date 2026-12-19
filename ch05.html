@@ -6,33 +6,10 @@
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>第五章 旧世界的真话</title>
 <link rel="stylesheet" href="style.css">
-<script>
-/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
-(function(){
-  try{
-    var saved=localStorage.getItem('xiuxu-theme');
-    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme=saved||(dark?'dark':'light');
-    document.documentElement.setAttribute('data-theme',theme);
-    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-    if(fs>=15&&fs<=24){
-      document.documentElement.style.setProperty('--reading-size',fs+'px');
-    }
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="锈墟" data-toc="index.html" data-setting="setting.html" data-chapter="5" data-prev="ch04.html" data-prev-title="第四章 过境" data-next="ch06.html" data-next-title="第六章 种子库"></script>
 </head>
 <body>
-<header class="topbar"><div class="inner">
-<a class="bk" href="index.html">锈墟</a>
-<div class="tools">
-<a href="index.html" class="tool-btn">目录</a>
-<a href="setting.html" class="tool-btn">设定集</a>
-<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
-</div>
-</div></header>
 <div class="wrap">
 <p class="chapno">第 5 章 · 共 25 章 · 约 2321 字</p><h1>第五章 旧世界的真话</h1><p>出墙之前，陈野有半天时间在聚落里走动。老石给了他一个临时许可：上工，但不上重活。</p>
 <p>他被分到种植棚。</p>
@@ -96,56 +73,7 @@
 <p>「我信我妹。」阿岩说，「阿禾昨晚跟我说，她问你人性是什么，你答不上来。答不上来，说明你没骗她。」</p>
 <p>他把布袋收回去，走了两步，回头补了一句：</p>
 <p>「明天你要是死在墙外面，我不管你。你要是活着回来，记住一件事。这地方，真话要挑时候说。说早了，你救不了任何人。」</p>
-<p>（第五章 完）</p><nav class="pager"><a id="prevLink" href="ch04.html">← 第四章 过境</a><a id="nextLink" href="ch06.html">第六章 种子库 →</a></nav>
-<div class="foot">锈墟 · 三族共存的未来</div>
+<p>（第五章 完）</p><div class="foot">锈墟 · 三族共存的未来</div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('themeToggle');
-  var meta=document.getElementById('themeColor');
-  if(!btn)return;
-  function sync(){
-    var t=document.documentElement.getAttribute('data-theme')||'light';
-    btn.textContent=t==='dark'?'☀':'☾';
-    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
-    btn.setAttribute('aria-label',btn.title);
-    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
-  }
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme')||'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-(function(){
-  var dec=document.getElementById('fontDec');
-  var inc=document.getElementById('fontInc');
-  if(!dec||!inc)return;
-  var MIN=15,MAX=24;
-  function current(){
-    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
-    return Math.round(v)||18;
-  }
-  function render(){
-    var v=current();
-    dec.disabled=v<=MIN;
-    inc.disabled=v>=MAX;
-    dec.title='减小字号（当前 '+v+'px）';
-    inc.title='增大字号（当前 '+v+'px）';
-  }
-  function setSize(v){
-    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
-    document.documentElement.style.setProperty('--reading-size',v+'px');
-    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
-    render();
-  }
-  dec.addEventListener('click',function(){setSize(current()-1);});
-  inc.addEventListener('click',function(){setSize(current()+1);});
-  render();
-})();
-</script>
 </body>
 </html>

@@ -6,33 +6,10 @@
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>第十二章 飞升者斥候</title>
 <link rel="stylesheet" href="style.css">
-<script>
-/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
-(function(){
-  try{
-    var saved=localStorage.getItem('xiuxu-theme');
-    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme=saved||(dark?'dark':'light');
-    document.documentElement.setAttribute('data-theme',theme);
-    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-    if(fs>=15&&fs<=24){
-      document.documentElement.style.setProperty('--reading-size',fs+'px');
-    }
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="锈墟" data-toc="index.html" data-setting="setting.html" data-chapter="12" data-prev="ch11.html" data-prev-title="第十一章 郑伯的秘密" data-next="ch13.html" data-next-title="第十三章 三条路"></script>
 </head>
 <body>
-<header class="topbar"><div class="inner">
-<a class="bk" href="index.html">锈墟</a>
-<div class="tools">
-<a href="index.html" class="tool-btn">目录</a>
-<a href="setting.html" class="tool-btn">设定集</a>
-<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
-</div>
-</div></header>
 <div class="wrap">
 <p class="chapno">第 12 章 · 共 25 章 · 约 620 字</p><h1>第十二章 飞升者斥候</h1><p>第二天午后，又一位访客到来。</p>
 <p>这次不是原生 AI 集群的信使。它外形更像人，有着流畅的仿生人面，皮肤是仿真软组织，但是瞳孔没有温度，动作精准柔和。它自称为“渡”，一名飞升者斥候。</p>
@@ -46,56 +23,7 @@
 <p>渡带来一个交换提议：如果灰墟愿意配合监测、安全唤醒，他们飞升分支可以向灰墟提供生态稳定技术，帮助灰墟加固外墙，抑制菌潮。</p>
 <p>这个条件对灰墟诱惑力极大。灰墟每年都要消耗大量人力物力对抗菌群。</p>
 <p>阿岩没有当场答应，告诉渡，聚落需要时间表决。</p>
-<p>渡离开之前，单独和陈野说了一句话：“你是从旧时代过来的活人。你最能理解林深当年的想法。好好想一想：生命的边界，到底在哪里？”</p><nav class="pager"><a id="prevLink" href="ch11.html">← 第十一章 郑伯的秘密</a><a id="nextLink" href="ch13.html">第十三章 三条路 →</a></nav>
-<div class="foot">锈墟 · 三族共存的未来</div>
+<p>渡离开之前，单独和陈野说了一句话：“你是从旧时代过来的活人。你最能理解林深当年的想法。好好想一想：生命的边界，到底在哪里？”</p><div class="foot">锈墟 · 三族共存的未来</div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('themeToggle');
-  var meta=document.getElementById('themeColor');
-  if(!btn)return;
-  function sync(){
-    var t=document.documentElement.getAttribute('data-theme')||'light';
-    btn.textContent=t==='dark'?'☀':'☾';
-    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
-    btn.setAttribute('aria-label',btn.title);
-    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
-  }
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme')||'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-(function(){
-  var dec=document.getElementById('fontDec');
-  var inc=document.getElementById('fontInc');
-  if(!dec||!inc)return;
-  var MIN=15,MAX=24;
-  function current(){
-    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
-    return Math.round(v)||18;
-  }
-  function render(){
-    var v=current();
-    dec.disabled=v<=MIN;
-    inc.disabled=v>=MAX;
-    dec.title='减小字号（当前 '+v+'px）';
-    inc.title='增大字号（当前 '+v+'px）';
-  }
-  function setSize(v){
-    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
-    document.documentElement.style.setProperty('--reading-size',v+'px');
-    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
-    render();
-  }
-  dec.addEventListener('click',function(){setSize(current()-1);});
-  inc.addEventListener('click',function(){setSize(current()+1);});
-  render();
-})();
-</script>
 </body>
 </html>

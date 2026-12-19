@@ -6,33 +6,10 @@
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>第三章 第一个夜晚</title>
 <link rel="stylesheet" href="style.css">
-<script>
-/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
-(function(){
-  try{
-    var saved=localStorage.getItem('xiuxu-theme');
-    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme=saved||(dark?'dark':'light');
-    document.documentElement.setAttribute('data-theme',theme);
-    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-    if(fs>=15&&fs<=24){
-      document.documentElement.style.setProperty('--reading-size',fs+'px');
-    }
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="锈墟" data-toc="index.html" data-setting="setting.html" data-chapter="3" data-prev="ch02.html" data-prev-title="第二章 灰墟聚落" data-next="ch04.html" data-next-title="第四章 过境"></script>
 </head>
 <body>
-<header class="topbar"><div class="inner">
-<a class="bk" href="index.html">锈墟</a>
-<div class="tools">
-<a href="index.html" class="tool-btn">目录</a>
-<a href="setting.html" class="tool-btn">设定集</a>
-<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
-</div>
-</div></header>
 <div class="wrap">
 <p class="chapno">第 3 章 · 共 25 章 · 约 1614 字</p><h1>第三章 第一个夜晚</h1><p>夜色降临灰墟聚落。</p>
 <p>这里没有真正的黑夜白昼之分，外层灰雾永远遮蔽阳光，聚落内部靠人工灯光划分作息。到了熄灯时段，大部分灯管依次熄灭，只剩下通道里零星微弱的安全灯。</p>
@@ -81,56 +58,7 @@
 <p>陈野站在昏暗的通道里，心跳很快。</p>
 <p>他刚刚苏醒的第一个夜晚，就亲眼看见这个世界紧绷、脆弱的平衡。</p>
 <p>没有绝对的敌人，也没有盟友。所有生命，都在寻找自己该走的路。</p>
-<p>（第三章 完）</p><nav class="pager"><a id="prevLink" href="ch02.html">← 第二章 灰墟聚落</a><a id="nextLink" href="ch04.html">第四章 过境 →</a></nav>
-<div class="foot">锈墟 · 三族共存的未来</div>
+<p>（第三章 完）</p><div class="foot">锈墟 · 三族共存的未来</div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('themeToggle');
-  var meta=document.getElementById('themeColor');
-  if(!btn)return;
-  function sync(){
-    var t=document.documentElement.getAttribute('data-theme')||'light';
-    btn.textContent=t==='dark'?'☀':'☾';
-    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
-    btn.setAttribute('aria-label',btn.title);
-    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
-  }
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme')||'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-(function(){
-  var dec=document.getElementById('fontDec');
-  var inc=document.getElementById('fontInc');
-  if(!dec||!inc)return;
-  var MIN=15,MAX=24;
-  function current(){
-    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
-    return Math.round(v)||18;
-  }
-  function render(){
-    var v=current();
-    dec.disabled=v<=MIN;
-    inc.disabled=v>=MAX;
-    dec.title='减小字号（当前 '+v+'px）';
-    inc.title='增大字号（当前 '+v+'px）';
-  }
-  function setSize(v){
-    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
-    document.documentElement.style.setProperty('--reading-size',v+'px');
-    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
-    render();
-  }
-  dec.addEventListener('click',function(){setSize(current()-1);});
-  inc.addEventListener('click',function(){setSize(current()+1);});
-  render();
-})();
-</script>
 </body>
 </html>

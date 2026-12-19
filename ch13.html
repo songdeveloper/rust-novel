@@ -6,33 +6,10 @@
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>第十三章 三条路</title>
 <link rel="stylesheet" href="style.css">
-<script>
-/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
-(function(){
-  try{
-    var saved=localStorage.getItem('xiuxu-theme');
-    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme=saved||(dark?'dark':'light');
-    document.documentElement.setAttribute('data-theme',theme);
-    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-    if(fs>=15&&fs<=24){
-      document.documentElement.style.setProperty('--reading-size',fs+'px');
-    }
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="锈墟" data-toc="index.html" data-setting="setting.html" data-chapter="13" data-prev="ch12.html" data-prev-title="第十二章 飞升者斥候" data-next="ch14.html" data-next-title="第十四章 暗流"></script>
 </head>
 <body>
-<header class="topbar"><div class="inner">
-<a class="bk" href="index.html">锈墟</a>
-<div class="tools">
-<a href="index.html" class="tool-btn">目录</a>
-<a href="setting.html" class="tool-btn">设定集</a>
-<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
-</div>
-</div></header>
 <div class="wrap">
 <p class="chapno">第 13 章 · 共 25 章 · 约 520 字</p><h1>第十三章 三条路</h1><p>议事会连续讨论整整一天，梳理出来三条可选路线。</p>
 <p>第一条：听从原生 AI 集群警告，永久封闭分库，放弃休眠舱。风险最低，但是灰墟会失去一次改变三方格局的机会，继续在旧平衡里熬下去。</p>
@@ -44,56 +21,7 @@
 <p>“如果林深相信融合，那不是一件天然邪恶的事。但我们不能把灰墟所有人的性命押在一个两百多年前的人的理念上。”</p>
 <p>他提出折中方案：先二次进入种子库，加装独立隔离监测装置，持续观察休眠舱内部信号变化；在拿到飞升者承诺的菌潮抑制技术、并且确认对方没有隐藏条件之前，绝不解锁。</p>
 <p>这个方案得到大部分人的认可。</p>
-<p>阿岩点头：“那就这么定。三天后，二次下库。同时和渡保持联络，核验他们的技术承诺。”</p><nav class="pager"><a id="prevLink" href="ch12.html">← 第十二章 飞升者斥候</a><a id="nextLink" href="ch14.html">第十四章 暗流 →</a></nav>
-<div class="foot">锈墟 · 三族共存的未来</div>
+<p>阿岩点头：“那就这么定。三天后，二次下库。同时和渡保持联络，核验他们的技术承诺。”</p><div class="foot">锈墟 · 三族共存的未来</div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('themeToggle');
-  var meta=document.getElementById('themeColor');
-  if(!btn)return;
-  function sync(){
-    var t=document.documentElement.getAttribute('data-theme')||'light';
-    btn.textContent=t==='dark'?'☀':'☾';
-    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
-    btn.setAttribute('aria-label',btn.title);
-    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
-  }
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme')||'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-(function(){
-  var dec=document.getElementById('fontDec');
-  var inc=document.getElementById('fontInc');
-  if(!dec||!inc)return;
-  var MIN=15,MAX=24;
-  function current(){
-    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
-    return Math.round(v)||18;
-  }
-  function render(){
-    var v=current();
-    dec.disabled=v<=MIN;
-    inc.disabled=v>=MAX;
-    dec.title='减小字号（当前 '+v+'px）';
-    inc.title='增大字号（当前 '+v+'px）';
-  }
-  function setSize(v){
-    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
-    document.documentElement.style.setProperty('--reading-size',v+'px');
-    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
-    render();
-  }
-  dec.addEventListener('click',function(){setSize(current()-1);});
-  inc.addEventListener('click',function(){setSize(current()+1);});
-  render();
-})();
-</script>
 </body>
 </html>

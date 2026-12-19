@@ -6,33 +6,10 @@
 <meta id="themeColor" name="theme-color" content="#e3f1df">
 <title>第八章 分歧</title>
 <link rel="stylesheet" href="style.css">
-<script>
-/* 尽早应用主题，避免刷新闪烁；优先读取本地选择，否则跟随系统 */
-(function(){
-  try{
-    var saved=localStorage.getItem('xiuxu-theme');
-    var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme=saved||(dark?'dark':'light');
-    document.documentElement.setAttribute('data-theme',theme);
-    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
-    if(fs>=15&&fs<=24){
-      document.documentElement.style.setProperty('--reading-size',fs+'px');
-    }
-  }catch(e){}
-})();
-</script>
+<link rel="stylesheet" href="https://songdeveloper.github.io/shared/novel-reader.css?v=1">
+<script src="https://songdeveloper.github.io/shared/novel-reader.js?v=1" data-book="锈墟" data-toc="index.html" data-setting="setting.html" data-chapter="8" data-prev="ch07.html" data-prev-title="第七章 罐中回响" data-next="ch09.html" data-next-title="第九章 菌潮预警"></script>
 </head>
 <body>
-<header class="topbar"><div class="inner">
-<a class="bk" href="index.html">锈墟</a>
-<div class="tools">
-<a href="index.html" class="tool-btn">目录</a>
-<a href="setting.html" class="tool-btn">设定集</a>
-<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
-<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
-<button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
-</div>
-</div></header>
 <div class="wrap">
 <p class="chapno">第 8 章 · 共 25 章 · 约 795 字</p><h1>第八章 分歧</h1><p>回到灰墟，聚落的议事棚炸开了锅。</p>
 <p>有人主张立刻组织人手，再进种子库把休眠舱封死，永远不要唤醒里面的东西；有人想尝试解锁，看看能不能换一批种子；还有一小部分老人，单纯恐惧旧时代遗留，要求直接用燃烧弹把那一间分库毁掉。</p>
@@ -47,56 +24,7 @@
 <p>当晚，陈野独自爬上聚落外围的瞭望台。灰墟的夜空灰蒙蒙的，云层很厚，几乎看不到星星。七飘上来，停在他旁边。</p>
 <p>“你在担心什么？”七问。</p>
 <p>“我在想，区分我们的到底是肉体，还是想法。”陈野说，“如果一个人意识没变，只是换了硅基载体，他还算不算人？”</p>
-<p>七的灯闪了三下：“我不知道。我们没有统一答案。有的原生 AI 认为意识就是全部；有的认为，血肉、疼痛、饥饿、死亡，才是定义人类的东西。”</p><nav class="pager"><a id="prevLink" href="ch07.html">← 第七章 罐中回响</a><a id="nextLink" href="ch09.html">第九章 菌潮预警 →</a></nav>
-<div class="foot">锈墟 · 三族共存的未来</div>
+<p>七的灯闪了三下：“我不知道。我们没有统一答案。有的原生 AI 认为意识就是全部；有的认为，血肉、疼痛、饥饿、死亡，才是定义人类的东西。”</p><div class="foot">锈墟 · 三族共存的未来</div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('themeToggle');
-  var meta=document.getElementById('themeColor');
-  if(!btn)return;
-  function sync(){
-    var t=document.documentElement.getAttribute('data-theme')||'light';
-    btn.textContent=t==='dark'?'☀':'☾';
-    btn.title=t==='dark'?'切换到浅色模式':'切换到深色模式';
-    btn.setAttribute('aria-label',btn.title);
-    if(meta)meta.setAttribute('content',t==='dark'?'#161a17':'#e3f1df');
-  }
-  btn.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme')||'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('xiuxu-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-(function(){
-  var dec=document.getElementById('fontDec');
-  var inc=document.getElementById('fontInc');
-  if(!dec||!inc)return;
-  var MIN=15,MAX=24;
-  function current(){
-    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
-    return Math.round(v)||18;
-  }
-  function render(){
-    var v=current();
-    dec.disabled=v<=MIN;
-    inc.disabled=v>=MAX;
-    dec.title='减小字号（当前 '+v+'px）';
-    inc.title='增大字号（当前 '+v+'px）';
-  }
-  function setSize(v){
-    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
-    document.documentElement.style.setProperty('--reading-size',v+'px');
-    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
-    render();
-  }
-  dec.addEventListener('click',function(){setSize(current()-1);});
-  inc.addEventListener('click',function(){setSize(current()+1);});
-  render();
-})();
-</script>
 </body>
 </html>
