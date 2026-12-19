@@ -14,6 +14,10 @@
     var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
     var theme=saved||(dark?'dark':'light');
     document.documentElement.setAttribute('data-theme',theme);
+    var fs=parseInt(localStorage.getItem('xiuxu-font-size'),10);
+    if(fs>=15&&fs<=24){
+      document.documentElement.style.setProperty('--reading-size',fs+'px');
+    }
   }catch(e){}
 })();
 </script>
@@ -24,6 +28,8 @@
 <div class="tools">
 <a href="setting.html">设定集</a>
 <a href="原文.md">原文</a>
+<button id="fontDec" class="font-btn small" type="button" aria-label="减小字号" title="减小字号">A−</button>
+<button id="fontInc" class="font-btn large" type="button" aria-label="增大字号" title="增大字号">A+</button>
 <button id="themeToggle" class="theme-btn" type="button" aria-label="切换深色或浅色模式" title="切换深色 / 浅色模式"></button>
 </div>
 </div></header>
@@ -148,6 +154,32 @@
     sync();
   });
   sync();
+})();
+(function(){
+  var dec=document.getElementById('fontDec');
+  var inc=document.getElementById('fontInc');
+  if(!dec||!inc)return;
+  var MIN=15,MAX=24;
+  function current(){
+    var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size'));
+    return Math.round(v)||18;
+  }
+  function render(){
+    var v=current();
+    dec.disabled=v<=MIN;
+    inc.disabled=v>=MAX;
+    dec.title='减小字号（当前 '+v+'px）';
+    inc.title='增大字号（当前 '+v+'px）';
+  }
+  function setSize(v){
+    v=Math.max(MIN,Math.min(MAX,Math.round(v)));
+    document.documentElement.style.setProperty('--reading-size',v+'px');
+    try{localStorage.setItem('xiuxu-font-size',String(v));}catch(e){}
+    render();
+  }
+  dec.addEventListener('click',function(){setSize(current()-1);});
+  inc.addEventListener('click',function(){setSize(current()+1);});
+  render();
 })();
 </script>
 </body>
